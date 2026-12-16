@@ -359,6 +359,29 @@ select {
   margin: 10px 0 0;
 }
 
+.dependents {
+  margin: 10px 0 0;
+}
+
+.dependents ul {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dependents li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  padding: 2px 0;
+}
+
+.dependent-text {
+  color: var(--fg-muted);
+  font-size: 13px;
+}
+
 .chip {
   padding: 0 8px;
   border: 1px solid var(--border-strong);

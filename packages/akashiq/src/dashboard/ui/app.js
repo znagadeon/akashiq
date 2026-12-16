@@ -159,7 +159,7 @@ function decisionRow(entry) {
     entry.value !== undefined &&
       h("div", { class: "value-row" }, h("span", { class: "label" }, "Value"), h("pre", { class: "value" }, entry.value)),
     links("Depends on", entry.dependsOn),
-    links("Depended on by", entry.referrers),
+    dependents(entry.referrers),
     tests > 0 &&
       h(
         "ul",
@@ -177,6 +177,30 @@ function links(label, ids) {
     { class: "links" },
     h("span", { class: "label" }, label),
     ...ids.map((id) => h("button", { type: "button", class: "chip", onClick: () => jump(id) }, id)),
+  );
+}
+
+/** Decisions that rely on this one, with their text, so exceptions to a policy can be read from the policy itself. @param {string[]} ids */
+function dependents(ids) {
+  if (ids.length === 0) return undefined;
+  return h(
+    "div",
+    { class: "dependents" },
+    h("span", { class: "label" }, "Depended on by"),
+    h(
+      "ul",
+      {},
+      ...ids.map((id) => {
+        const entry = data?.decisions.find((decision) => decision.id === id);
+        return h(
+          "li",
+          {},
+          h("button", { type: "button", class: "chip", onClick: () => jump(id) }, id),
+          entry?.unimplemented && h("span", { class: "badge", title: "The code doesn't follow this decision yet" }, "unimplemented"),
+          h("span", { class: "dependent-text" }, entry?.decision ?? ""),
+        );
+      }),
+    ),
   );
 }
 

@@ -39,6 +39,7 @@ export const shippingDecisions = {
 - `reason` says only why. Alternatives considered and history go in the commit message; `git log` and blame recover them.
 - `reason` holds only reasons the user gave. Never invent one. A reason you proposed counts once the user heard and accepted it. If you can't tell whether they accepted it, leave it out. If the user decided without a reason, omit `reason`; don't ask for one or write "not given yet". Don't record who decided or when.
 - If a decision relies on another, list it in `dependsOn`. If `decision` or `reason` mentions another decision's ID, list that one too. Annotate the return type as `AnyDecision[]`.
+- Record each exception to a policy as its own decision, and list the policy in its `dependsOn`. Say in `decision` what the exception covers and what applies instead, such as "Members ship free whatever their order total". Don't add the exception to the policy's own text.
 - A decision you made rather than the user, including going ahead with your own recommendation, gets `unconfirmed: true`. Remove it once the user confirms.
 - A decision the code doesn't follow yet, such as one recorded ahead of the work, gets `unimplemented: true`. Remove it in the change that implements the decision and guards it with a test. Don't describe an unimplemented decision as current behavior.
 - In JavaScript, mark each decision with JSDoc instead of `satisfies`: `/** @satisfies {Decision<number>} */ ({ … })`, with `/** @import { AnyDecision, Decision } from "@akashiq/core" */` at the top and `/** @returns {AnyDecision[]} */` on `dependsOn`.
@@ -48,7 +49,7 @@ export const shippingDecisions = {
 
 1. Search the existing decisions for ones the request touches: the decision files, or the dashboard's search.
 2. If the request may conflict with a decision, stop and show the user that decision (see below) with the tests that guard it, and ask whether to change it. You may point out a possible conflict; the user decides whether it is one.
-3. Also show the decisions that depend on it (those listing it in `dependsOn`); they may no longer hold.
+3. Also show the decisions that depend on it (those listing it in `dependsOn`), including its exceptions; they may no longer hold.
 4. Once the user decides, change things in order: the decision, then the tests that guard it, then the implementation.
 
 ## Guarding decisions with tests
@@ -72,7 +73,7 @@ it("ships free from exactly the threshold", () => {
 - When a commit touches a `guards` block, tell the user which decision it guards and ask whether the decision still holds. If the commit removed assertions from the block, say which.
 - `akashiq changes` (run by the post-commit hook after `akashiq hook install`) prints these warnings, along with changed decisions and the decisions that depend on them. When you see its output after committing, show those decisions to the user as below and ask whether they still hold.
 
-When the user asks how something currently behaves, answer with a test. See [references/behavior-questions.md](references/behavior-questions.md).
+When the user asks how something currently behaves, check the decisions that depend on the policy too, since an exception may apply, and answer with a test. See [references/behavior-questions.md](references/behavior-questions.md).
 
 ## Showing decisions to the user
 
