@@ -352,24 +352,16 @@ select {
 }
 
 .links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 6px;
   margin: 10px 0 0;
 }
 
-.dependents {
-  margin: 10px 0 0;
-}
-
-.dependents ul {
+.links ul {
   margin: 4px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.dependents li {
+.links li {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -377,7 +369,7 @@ select {
   padding: 2px 0;
 }
 
-.dependent-text {
+.link-text {
   color: var(--fg-muted);
   font-size: 13px;
 }
